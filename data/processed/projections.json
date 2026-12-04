@@ -1,0 +1,5 @@
+{
+  "available": false,
+  "reason": "Data deret tahunan BPS (minimal 3 tahun) belum tersedia di data/manual/bps_kecamatan.csv.",
+  "items": []
+}
