@@ -1,7 +1,12 @@
 {
-  "bps_filled": false,
-  "bps_years": [],
-  "umkm_filled": false,
-  "sewa_filled": false,
+  "bps_filled": true,
+  "bps_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "umkm_filled": true,
+  "sewa_filled": true,
   "validasi_kompetitor_filled": false
 }
