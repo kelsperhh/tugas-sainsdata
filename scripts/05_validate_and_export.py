@@ -73,6 +73,10 @@ def main():
     out_json = DOCS_DATA_DIR / "dashboard.json"
     out_json.write_text(json.dumps(dashboard, ensure_ascii=False), encoding="utf-8")
 
+    # Juga ekspor dashboard.js agar index.html bisa dibuka langsung lewat file:// tanpa CORS error
+    out_js = DOCS_DATA_DIR / "dashboard.js"
+    out_js.write_text("window.__DASHBOARD_DATA = " + json.dumps(dashboard, ensure_ascii=False) + ";\n", encoding="utf-8")
+
     # 4. Verifikasi ulang angka di JSON == tabel olahan
     loaded = json.loads(out_json.read_text(encoding="utf-8"))
     for row_csv, row_json in zip(clean_records, loaded["kecamatan"]):

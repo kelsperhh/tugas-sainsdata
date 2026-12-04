@@ -379,8 +379,9 @@
     renderPrescriptive(scored);
   }
 
-  fetch("data/dashboard.json")
-    .then(r => { if (!r.ok) throw new Error("Gagal memuat dashboard.json"); return r.json(); })
+  (window.__DASHBOARD_DATA
+    ? Promise.resolve(window.__DASHBOARD_DATA)
+    : fetch("data/dashboard.json").then(r => { if (!r.ok) throw new Error("Gagal memuat dashboard.json"); return r.json(); }))
     .then(json => {
       D = json;
       $("#selKec").innerHTML = D.config.kecamatan_bps.map(k => `<option value="${k}"${k === state.selectedKec ? " selected" : ""}>${k}</option>`).join("");
